@@ -1,12 +1,12 @@
-# RotaEqua (prima Turni) – programma per calcolare i turni di lavoro di un reparto
+# RotaEqua – programma per calcolare i turni di lavoro di un reparto
 
-**RotaEqua** (fino alla versione 2.7.13 si chiamava *Turni*) è un programma per Windows che **calcola in automatico i turni del personale** di un reparto per un anno intero (mattina, pomeriggio, sera/notte e turni lunghi), rispettando le regole del reparto e pareggiando le ore tra le persone.
+**RotaEqua** è un programma per Windows che **calcola in automatico i turni del personale** di un reparto per un anno intero (mattina, pomeriggio, sera/notte e turni lunghi), rispettando le regole del reparto e pareggiando le ore tra le persone.
 
 Pensato per chi organizza i turni di **infermieri, OSS e personale sanitario** (reparti ospedalieri, centri dialisi, RSA, cliniche), ma adatto a qualsiasi squadra che lavora su turni. Funziona in italiano e in inglese.
 
 **È già usato da coordinatori infermieristici, che lo ritengono un ottimo strumento per organizzare i turni del proprio reparto.**
 
-> *English: RotaEqua (formerly Turni) is a Windows program that automatically builds a full year of work shifts for a hospital ward or any shift-based team, following the ward's rules and balancing hours. Available in Italian and English. Already used by nurse coordinators, who find it an excellent tool.*
+> *English: RotaEqua is a Windows program that automatically builds a full year of work shifts for a hospital ward or any shift-based team, following the ward's rules and balancing hours. Available in Italian and English. Already used by nurse coordinators, who find it an excellent tool.*
 
 ## Perché usarlo
 
@@ -46,7 +46,7 @@ Si impostano dal programma, senza toccare codice:
 
 ## Come si scarica
 
-1. Apri la pagina delle [versioni](https://github.com/painkyller/turni/releases/latest) e scarica **Turni.zip**.
+1. Apri la pagina delle [versioni](https://github.com/painkyller/RotaEqua/releases/latest) e scarica **RotaEqua.zip**.
 2. Estrai **tutta la cartella** e apri `RotaEqua.exe` (da solo non basta: servono anche i file in `_internal`).
 
 Gli aggiornamenti si fanno dal programma, con **"Aggiorna programma"**: i tuoi dati non vengono toccati.

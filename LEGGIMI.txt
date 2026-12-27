@@ -1,4 +1,4 @@
-ROTAEQUA (prima si chiamava Turni)
+ROTAEQUA
 ==================================
 Copyright (c) 2026 Vincenzo Giordano. Tutti i diritti riservati.
 Prova gratuita di 10 giorni per tutti. Poi per calcolare e modificare i turni serve un codice di
@@ -69,7 +69,7 @@ passa da "Gestione infermieri" a "Gestione pazienti", "Gestione coordinatore" e 
                   file dell'anno prima (controlla i valori prima di salvarli)
                   "Aggiorna programma", "Licenza e codice"; sotto il libro (questo file), "?" (guida veloce) e il
                   globo (lingua)
-Nel riquadro "Messaggi" il programma scrive cosa sta facendo, gli avvisi e gli errori (in rosso).
+Nel riquadro "Messaggi" in cima c'è il benvenuto e a cosa serve la pagina aperta; sotto il programma scrive cosa sta facendo, gli avvisi e gli errori (in rosso).
 
 Passi:
   a) La prima volta apri "Impostazioni" e controlla periodo e nomi (i nomi si scrivono
@@ -96,10 +96,10 @@ Passi:
      Il risultato del calcolo di prima resta in Turni <anno>_precedente.xlsx.
      Con le stesse richieste e impostazioni il risultato e sempre lo stesso.
      Per questo i mesi che non cambiano NON si ricalcolano: si riprendono dal calcolo di prima
-     (Turni_memoria.json). Se cambi una richiesta di ottobre, si rifanno solo settembre (guarda
+     (RotaEqua_memoria.json). Se cambi una richiesta di ottobre, si rifanno solo settembre (guarda
      anche la prima settimana di ottobre), ottobre e i mesi dopo: il calcolo e molto piu veloce.
      Se cambi le impostazioni o il programma, si ricalcola tutto da solo.
-     Ogni mese si SALVA APPENA CALCOLATO (Turni <anno>.xlsx, cartella Mesi e Turni_memoria.json): se il
+     Ogni mese si SALVA APPENA CALCOLATO (Turni <anno>.xlsx, cartella Mesi e RotaEqua_memoria.json): se il
      calcolo si interrompe (programma chiuso, PC spento) i mesi gia fatti restano e il calcolo dopo li
      riprende senza rifarli. Durante il calcolo i mesi non ancora rifatti in Turni <anno>.xlsx sono quelli del
      calcolo di prima (il foglio Avvisi lo dice); alla fine Turni <anno>.xlsx viene completato con tutti gli avvisi.
@@ -179,7 +179,7 @@ TURNI DEGLI AUSILIARI
   ausiliari, del tutto separati: hanno il loro config.json, Richieste.xlsx, file dei turni, Mesi e Calendari nella
   cartella "Ausiliari" accanto a RotaEqua.exe. Cambiare gli ausiliari non tocca gli infermieri, e viceversa.
   In alto nella pagina:
-    "Aggiungi ausiliario" / "Togli ausiliario" -> cambia l'elenco degli ausiliari
+    "Aggiungi" / "Togli" -> cambia l'elenco degli ausiliari
     "Salva pagina"  -> salva subito le modifiche (si salvano comunque da sole)
   La prima volta la cartella Ausiliari si crea da sola con 6 ausiliari d'esempio (Ausiliario 1 ... Ausiliario 6) e il
   periodo degli infermieri: i nomi si cambiano con il clic destro sul nome; periodo, ore, giorni chiusi e feste in
@@ -275,7 +275,7 @@ AGGIORNAMENTI DEL PROGRAMMA
   a sinistra (PROGRAMMA). La versione che hai e scritta nel titolo e in fondo alla barra.
   L'aggiornamento cambia solo il programma (RotaEqua.exe, cartella _internal, LEGGIMI.txt): impostazioni,
   richieste, turni e mesi salvati non vengono toccati. Il programma si chiude e si riapre da solo; se
-  qualcosa va storto resta la versione di prima e te lo dice (dettagli in %TEMP%\turni_aggiornamento.log).
+  qualcosa va storto resta la versione di prima e te lo dice (dettagli in %TEMP%\rotaequa_aggiornamento.log).
   Si installano solo le versioni firmate dall'autore: un file cambiato da altri viene rifiutato.
   Dopo l'aggiornamento la versione vecchia del programma viene cancellata (se Windows la tiene bloccata,
   la cancella RotaEqua.exe al primo avvio). Gli altri file e programmi della cartella non si toccano.
@@ -438,7 +438,7 @@ CARTELLA
   Turni <anno>.xlsx             il risultato (tutti i mesi)
   Pazienti.json          i pazienti per turno scritti in Gestione pazienti (vedi PAZIENTI PER TURNO)
   Turni <anno>_precedente.xlsx  il risultato del calcolo di prima (si sostituisce a ogni calcolo)
-  Turni_memoria.json     i mesi gia calcolati, per non rifarli (si puo cancellare: il calcolo
+  RotaEqua_memoria.json     i mesi gia calcolati, per non rifarli (si puo cancellare: il calcolo
                          dopo rifara tutti i mesi)
   Mesi                   i mesi singoli, un file per mese (si crea la prima volta)
   sorgenti               il codice Python e "Crea RotaEqua.exe (Nuitka).bat" per rifare l'exe dopo una modifica
