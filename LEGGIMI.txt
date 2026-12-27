@@ -189,8 +189,9 @@ TURNI DEGLI AUSILIARI
   "Aggiungi ausiliario", "Togli ausiliario" e "Impostazioni" (scheda "Impostazioni ausiliari": cambia solo gli ausiliari, senza le voci dei pazienti).
   "Gestione pazienti" e "Gestione coordinatore" restano degli infermieri: cliccandole dalla pagina Gestione ausiliari si torna
   agli infermieri e si apre quella pagina (come con "Gestione infermieri").
-  Le regole del calcolo sono le stesse degli infermieri (vedi REGOLE): gruppo A sempre in turno, gruppo B
-  per quello che resta, sere nei giorni scelti nelle Impostazioni.
+  Gli ausiliari NON hanno gruppi: ci sono solo i nomi e sono tutti uguali. Il calcolo copre i turni del giorno (sere nei
+  giorni scelti nelle Impostazioni) e li divide in modo equo tra tutti. Valgono le REGOLE 1-6, 9-12 e 17; non quelle dei
+  gruppi e delle mansioni (0, 7, 8, 13-16).
 
 LOGO
   Se accanto a RotaEqua.exe c'è un file logo.png (meglio con lo sfondo trasparente), il programma lo mostra in
