@@ -58,13 +58,13 @@ passa da "Gestione infermieri" a "Gestione pazienti", "Gestione coordinatore" e 
   MESI SINGOLI    ogni calcolo mette da solo i mesi calcolati nella cartella Mesi, un file per
                   mese (Mesi\Turni Gennaio 2027.xlsx, solo quel mese con conteggi e totali): il
                   calcolo dell'anno li rifà tutti, "Calcola un solo mese" rifà solo quel mese.
-                  Il file di prima viene sostituito. "Salva il mese" lo rifà e lo apre;
+                  Il file di prima viene sostituito (se l'avevi corretto in Excel resta con un altro nome). "Salva il mese" lo rifà e lo apre;
                   "Cartella Mesi" apre la cartella
                   I calendari per il telefono si mandano con "Invia turni", in alto nella pagina dei turni
   PROGRAMMA       "Impostazioni" -> tre schede: "Impostazioni infermieri", "Impostazioni ausiliari" e
                   "Impostazioni coordinatore" (nome, scritta in alto a sinistra, email); si apre sulla
-                  scheda della pagina in uso e "Salva" salva le schede cambiate. Infermieri e ausiliari:
-                  periodo, gruppo A, infermieri al giorno, sere, lunghe, ore,
+                  scheda della pagina in uso e "Salva" salva le schede cambiate. Ausiliari: periodo, ore,
+                  giorni chiusi, feste, file dell'anno prima. Infermieri: periodo, gruppo A, infermieri al giorno, sere, lunghe, ore,
                   pazienti per infermiere e massimi, giorni chiusi, feste in piu (es. "29-06 Patrono"),
                   file dell'anno prima (controlla i valori prima di salvarli)
                   "Aggiorna programma", "Licenza e codice"; sotto il libro (questo file), "?" (guida veloce) e il
@@ -129,8 +129,8 @@ MODIFICA I TURNI A MANO
   se c'era gia). Una cella svuotata diventa R? (riposo se possibile). Se Turni <anno>.xlsx o
   Richieste.xlsx sono aperti in Excel senza modifiche, il programma li chiude da solo; se hanno
   modifiche non salvate te lo dice: salvali o chiudili tu (il programma non salva mai al posto tuo).
-  Se ci sono modifiche non salvate e premi un pulsante a sinistra (calcolo, richieste, impostazioni)
-  o chiudi il programma, chiede se salvarle prima. Dopo un calcolo la tabella si aggiorna da sola;
+  Se premi un pulsante a sinistra (calcolo, impostazioni) o chiudi il programma, le modifiche non ancora
+  salvate si salvano da sole; se non ci riesce te lo dice e chiede cosa fare. Dopo un calcolo la tabella si aggiorna da sola;
   anche tornando al programma dopo aver salvato Richieste.xlsx in Excel.
   La tabella si adatta (testo piu grande o piu piccolo) cosi
   si vede tutto il mese senza scorrere; si riadatta se cambi la grandezza della finestra.
@@ -173,25 +173,20 @@ ASSENZE IMPROVVISE E SCAMBI
   Ctrl+Z annulla tutta la sostituzione o tutto lo scambio in un colpo.
 
 TURNI DEGLI AUSILIARI
-  Pagina "Gestione ausiliari" (barra verde, sotto PAGINE): è la stessa pagina degli infermieri e funziona allo stesso modo
-  (richieste nella tabella, calcolo, modifiche a mano, Salva foglio, Invia turni), ma con i turni degli ausiliari,
-  del tutto separati da quelli degli infermieri: gli ausiliari hanno il loro config.json, Richieste.xlsx, file dei
-  turni, Mesi e Calendari nella cartella "Ausiliari" accanto a RotaEqua.exe, e il loro calcolo. Calcolare o
-  cambiare gli ausiliari non tocca gli infermieri, e viceversa.
+  GLI AUSILIARI NON HANNO ANCORA REGOLE: i turni si scrivono a mano. Nella loro pagina non ci sono il calcolo e il
+  controllo delle regole (niente celle rosse); funzionano ore, salvataggio, fogli Excel, importazione e invio.
+  Pagina "Gestione ausiliari" (barra verde, sotto PAGINE): è la stessa tabella degli infermieri, ma con i turni degli
+  ausiliari, del tutto separati: hanno il loro config.json, Richieste.xlsx, file dei turni, Mesi e Calendari nella
+  cartella "Ausiliari" accanto a RotaEqua.exe. Cambiare gli ausiliari non tocca gli infermieri, e viceversa.
   In alto nella pagina:
-    "Aggiungi ausiliario" / "Togli ausiliario" -> anche prima del primo calcolo (allora cambiano solo l'elenco)
+    "Aggiungi ausiliario" / "Togli ausiliario" -> cambia l'elenco degli ausiliari
     "Salva pagina"  -> salva subito le modifiche (si salvano comunque da sole)
-    "Calcola turni" -> calcola i turni degli ausiliari di tutto il periodo (come "CALCOLA I TURNI" a sinistra)
-  Prima del primo calcolo la tabella degli ausiliari c'è già, vuota: si compila come quella degli infermieri
-  (ogni cella scritta è una richiesta che il calcolo rispetta), poi "Calcola turni" riempie il resto.
-  La prima volta la cartella Ausiliari si crea da sola con 6 ausiliari d'esempio (Ausiliario 1 ... Ausiliario 6), il
-  periodo degli infermieri e 1 mattina, 1 pomeriggio e 1 sera al giorno: nomi e numeri si cambiano con
-  "Aggiungi ausiliario", "Togli ausiliario" e "Impostazioni" (scheda "Impostazioni ausiliari": cambia solo gli ausiliari, senza le voci dei pazienti).
+  La prima volta la cartella Ausiliari si crea da sola con 6 ausiliari d'esempio (Ausiliario 1 ... Ausiliario 6) e il
+  periodo degli infermieri: i nomi si cambiano con il clic destro sul nome; periodo, ore, giorni chiusi e feste in
+  "Impostazioni" (scheda "Impostazioni ausiliari").
   "Gestione pazienti" e "Gestione coordinatore" restano degli infermieri: cliccandole dalla pagina Gestione ausiliari si torna
   agli infermieri e si apre quella pagina (come con "Gestione infermieri").
-  Gli ausiliari NON hanno gruppi: ci sono solo i nomi e sono tutti uguali. Il calcolo copre i turni del giorno (sere nei
-  giorni scelti nelle Impostazioni) e li divide in modo equo tra tutti. Valgono le REGOLE 1-6, 9-12 e 17; non quelle dei
-  gruppi e delle mansioni (0, 7, 8, 13-16).
+  Gli ausiliari NON hanno gruppi: ci sono solo i nomi e sono tutti uguali.
 
 LOGO
   Se accanto a RotaEqua.exe c'è un file logo.png (meglio con lo sfondo trasparente), il programma lo mostra in
@@ -280,7 +275,7 @@ AGGIORNAMENTI DEL PROGRAMMA
   a sinistra (PROGRAMMA). La versione che hai e scritta nel titolo e in fondo alla barra.
   L'aggiornamento cambia solo il programma (RotaEqua.exe, cartella _internal, LEGGIMI.txt): impostazioni,
   richieste, turni e mesi salvati non vengono toccati. Il programma si chiude e si riapre da solo; se
-  qualcosa va storto rimette la versione di prima (dettagli in %TEMP%\turni_aggiornamento.log).
+  qualcosa va storto resta la versione di prima e te lo dice (dettagli in %TEMP%\turni_aggiornamento.log).
   Si installano solo le versioni firmate dall'autore: un file cambiato da altri viene rifiutato.
   Dopo l'aggiornamento la versione vecchia del programma viene cancellata (se Windows la tiene bloccata,
   la cancella RotaEqua.exe al primo avvio). Gli altri file e programmi della cartella non si toccano.
@@ -290,6 +285,8 @@ ANNO NUOVO
   In Impostazioni scegli il file dell'anno finito (es. Turni 2027.xlsx) in "File dell'anno prima",
   cambia primo e ultimo mese e rifai i passi b) e c). Ogni anno ha il suo file: quello vecchio resta.
   Cosi il nuovo periodo continua dai giorni di fine anno (sera -> pomeriggio, settimane a cavallo).
+  Cambiando il periodo dentro lo stesso anno, i mesi che restano fuori non si perdono: prima di riscrivere il file dei turni
+  il programma ne fa una copia (Turni <anno>_backup_<data>.xlsx).
 
 REGOLE
   (i numeri delle regole 2 e 3 si cambiano in Impostazioni: "Mattine / Pomeriggi / Sere al giorno"
@@ -311,12 +308,15 @@ REGOLE
   4. Dopo la sera il pomeriggio. Il gruppo B (e la jolly) dopo la sera fa il pomeriggio oppure
      riposa: cosi, con il gruppo A sempre in turno (regola 0), non serve un pomeriggio in piu.
      Quello che scrivi a mano il giorno dopo la sera (turno, assenza o cella vuota) non viene segnato come errore.
+     Attenzione: una cella svuotata vale "riposo se possibile" (R?), quindi al calcolo dopo il pomeriggio puo tornare;
+     per un giorno libero sicuro scrivi F o 104.
   5. Mai lo stesso turno (M o P) in due giorni consecutivi.
   6. Al massimo 2 sere al mese a persona.
   7. Gruppo A sempre in turno: sere e 2 lunghe al mese e devono essere a settimane alterne
      (la stessa persona non fa lunghe in due settimane di fila, ne sere in due settimane di fila).
      Le sere (S) del gruppo A sono 2 al mese a persona, in due settimane diverse e non di fila:
-     e la regola piu importante dopo la regola 0 (meno di 2 solo se ci sono assenze).
+     e la regola piu importante dopo la regola 0 (meno di 2 solo se ci sono assenze o se nel mese servono meno sere:
+     il programma non aggiunge sere non richieste).
      LUNGHE: con il gruppo A sempre in turno (regola 0) una lunga trova posto solo nei giorni in cui
      il gruppo B fa l'altro turno (di solito quando qualcuno del gruppo A e di sera o assente). Se in
      un mese quel posto non c'e (festivi, giorni chiusi, settimane alterne) a qualcuno resta 1 lunga
@@ -357,8 +357,8 @@ REGOLE
      Al massimo tanti sostituti quanti sono gli assenti; il calcolo cerca di mettere il gruppo B
      nello stesso turno del sottogruppo che ha un assente.
      In Turni <anno>.xlsx la mansione e il colore della cella (libera = bianca); nel Riepilogo quante volte ciascuno.
-     MANSIONE VIOLA: non e nel calcolo automatico. Si mette (o si toglie) a mano nella pagina "Modifica i
-     turni": clic sulla cella -> "Mansione viola" (si salva da sola). Vale su qualsiasi cella dove la persona lavora;
+     MANSIONE VIOLA: non e nel calcolo automatico. Si mette (o si toglie) a mano nella pagina "Gestione
+     infermieri": clic sulla cella -> "Mansione viola" (si salva da sola). Vale su qualsiasi cella dove la persona lavora;
      quel giorno quella persona esce dalla rotazione delle altre tre mansioni, che vanno agli altri.
      Il nome si sceglie dallo stesso menu ("Cambia il nome della mansione viola..."). Le celle viola restano
      anche dopo un nuovo calcolo (sono in Mansione_viola.json, accanto a RotaEqua.exe).
@@ -410,11 +410,14 @@ SE QUALCOSA NON VA
   - File aperto in Excel: il programma lo chiude da solo solo se non ha modifiche non salvate;
     altrimenti te lo dice: salvalo o chiudilo e riprova
     (se e aperto Turni <anno>.xlsx il risultato viene salvato con un altro nome).
+  - Richieste.xlsx rovinato: il programma lo mette da parte (Richieste_rovinato_....xlsx) e lo rifa con le celle in
+    grassetto del file dei turni.
   - Errore in config.json: il programma dice quale voce correggere.
   - Richieste fuori dal nuovo periodo: prima di toglierle ne fa una copia Richieste_backup_....xlsx.
   - Nomi cambiati o persone spostate: le richieste restano alla persona giusta (si cercano
     per nome) e il programma aggiorna le colonne da solo.
   - Se un mese e difficile il programma riprova da solo con piu tempo (2 e poi 4 volte).
+  - Durante il calcolo la finestra resta bloccata fino alla fine: si puo solo chiudere il programma.
   - Chiudendo la finestra durante il calcolo il programma chiede conferma; i file gia
     salvati non si rovinano.
   - Errore imprevisto: i dettagli sono in errori.log.
