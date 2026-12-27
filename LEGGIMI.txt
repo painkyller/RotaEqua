@@ -1,5 +1,5 @@
-TURNI
-=====
+ROTAEQUA (prima si chiamava Turni)
+==================================
 Copyright (c) 2026 Vincenzo Giordano. Tutti i diritti riservati.
 Prova gratuita di 10 giorni per tutti. Poi per calcolare e modificare i turni serve un codice di
 attivazione a pagamento da chiedere all'autore (strizzologiordano@gmail.com), sia per uso personale
@@ -12,7 +12,7 @@ La licenza si accetta al primo avvio e si rilegge dal comando "Licenza e codice"
 Testo completo, in italiano e inglese: _internal\licenze\LICENZA.txt
 
 Programma per calcolare i turni. Funziona su qualsiasi PC Windows a 64 bit senza installare
-niente: copia TUTTA la cartella (Turni.exe da solo non basta, servono i file in _internal).
+niente: copia TUTTA la cartella (RotaEqua.exe da solo non basta, servono i file in _internal).
 Dalla versione 2.0 la finestra e nuova (barra verde a sinistra, turni come pillole colorate);
 calcolo, regole e file Excel sono gli stessi di prima.
 Il programma si apre una volta sola: se e gia aperto avvisa, cosi due finestre non si cancellano le modifiche
@@ -27,15 +27,17 @@ fatti cambiano lingua la prossima volta che vengono scritti (calcolo o modifica)
 In inglese il tasto col libro apre le istruzioni in inglese (_internal\INSTRUCTIONS.txt).
 
 COME SI USA
-Doppio clic su Turni.exe: si apre la finestra del programma, a tutto schermo. A sinistra c'e la
+Doppio clic su RotaEqua.exe: si apre la finestra del programma, a tutto schermo. A sinistra c'e la
 barra verde con le pagine e i comandi (tieni il mouse fermo su un comando: compare la spiegazione),
 a destra la pagina scelta e sotto i messaggi del programma. In cima alla barra, sotto PAGINE, si
-passa da "Modifica i turni" a "Gestione pazienti" e viceversa.
+passa da "Infermieri" a "Gestione pazienti", "Coordinatore" e "Ausiliari".
 
-  PAGINE          "Modifica i turni"  -> i turni calcolati, un mese alla volta, da modificare a mano
+  PAGINE          "Infermieri"  -> i turni calcolati, un mese alla volta, da modificare a mano
                   "Gestione pazienti" -> i pazienti di ogni turno e gli infermieri che servono
+                  "Coordinatore"      -> solo i turni del coordinatore
+                  "Ausiliari"            -> i turni degli ausiliari, a parte (vedi TURNI DEGLI AUSILIARI)
   RICHIESTE       le richieste (ferie, permessi, turni fissi) si scrivono nella tabella della pagina
-                  "Modifica i turni" (quelle del coordinatore nella pagina "Coordinatore")
+                  "Infermieri" (quelle del coordinatore nella pagina "Coordinatore")
                   "Importa foglio turni" -> scegli un foglio Excel di turni (un mese o l'anno), per esempio
                   uno fatto con "Salva foglio" e poi corretto e salvato in Excel. Il programma dice quante
                   celle sono diverse e in quali mesi; se confermi le mette nella tabella come scritte a
@@ -58,8 +60,11 @@ passa da "Modifica i turni" a "Gestione pazienti" e viceversa.
                   calcolo dell'anno li rifà tutti, "Calcola un solo mese" rifà solo quel mese.
                   Il file di prima viene sostituito. "Salva il mese" lo rifà e lo apre;
                   "Cartella Mesi" apre la cartella
-                  "Calendari per il telefono" -> un file per persona, da mandare per email/Teams/WhatsApp
-  PROGRAMMA       "Impostazioni" -> periodo, gruppo A, infermieri al giorno, sere, lunghe, ore,
+                  I calendari per il telefono si mandano con "Invia turni", in alto nella pagina dei turni
+  PROGRAMMA       "Impostazioni" -> tre schede: "Impostazioni infermieri", "Impostazioni ausiliari" e
+                  "Impostazioni coordinatore" (nome, scritta in alto a sinistra, email); si apre sulla
+                  scheda della pagina in uso e "Salva" salva le schede cambiate. Infermieri e ausiliari:
+                  periodo, gruppo A, infermieri al giorno, sere, lunghe, ore,
                   pazienti per infermiere e massimi, giorni chiusi, feste in piu (es. "29-06 Patrono"),
                   file dell'anno prima (controlla i valori prima di salvarli)
                   "Aggiorna programma", "Licenza e codice"; sotto il libro (questo file), "?" (guida veloce) e il
@@ -68,8 +73,8 @@ Nel riquadro "Messaggi" il programma scrive cosa sta facendo, gli avvisi e gli e
 
 Passi:
   a) La prima volta apri "Impostazioni" e controlla periodo e nomi (i nomi si scrivono
-     li solo finche non ci sono turni calcolati; dopo si cambiano nella pagina "Modifica i turni").
-  b) Le richieste si scrivono nella tabella della pagina "Modifica i turni" (clic sulla cella, tasti con il
+     li solo finche non ci sono turni calcolati; dopo si cambiano nella pagina "Infermieri").
+  b) Le richieste si scrivono nella tabella della pagina "Infermieri" (clic sulla cella, tasti con il
      mouse sopra la cella, oppure clic sul nome per scrivere tutto il mese): si salvano da sole. Quelle del
      coordinatore si scrivono nella pagina "Coordinatore". La prima volta, quando la tabella e ancora
      vuota, prima calcola i turni. Scrivi SOLO quello che decidi tu:
@@ -86,7 +91,7 @@ Passi:
   c) "CALCOLA I TURNI": calcola e apre Turni <anno>.xlsx.
      Il file prende il nome dall'anno dei turni, es. Turni 2027.xlsx (se il periodo tocca due anni,
      quello con piu mesi). Il vecchio Turni.xlsx viene rinominato da solo all'avvio.
-     Per cambiare qualcosa cambialo nella pagina "Modifica i turni" e, se serve, ricalcola
+     Per cambiare qualcosa cambialo nella pagina "Infermieri" e, se serve, ricalcola
      (non modificare Turni <anno>.xlsx direttamente in Excel).
      Il risultato del calcolo di prima resta in Turni <anno>_precedente.xlsx.
      Con le stesse richieste e impostazioni il risultato e sempre lo stesso.
@@ -100,7 +105,7 @@ Passi:
      calcolo di prima (il foglio Avvisi lo dice); alla fine Turni <anno>.xlsx viene completato con tutti gli avvisi.
 
 MODIFICA I TURNI A MANO
-  Nella pagina "Modifica i turni" ci sono i turni calcolati in una tabella, un mese alla volta
+  Nella pagina "Infermieri" ci sono i turni calcolati in una tabella, un mese alla volta
   (< e > per cambiare mese). In alto le schede: giorni coperti, regole non rispettate, ore medie del
   gruppo A, modifiche da salvare. I turni sono pillole colorate col colore della mansione. Prima del primo calcolo la tabella e vuota. Clic su una cella -> scegli M, P, S, MP,
   PS (lunga pomeriggio + sera), F, 104, VMI o vuota (FT solo nella pagina Coordinatore).
@@ -122,7 +127,8 @@ MODIFICA I TURNI A MANO
   modifiche in Richieste.xlsx come turni scritti a mano, cosi restano anche quando ricalcoli.
   I mesi modificati si salvano anche nella cartella Mesi (Mesi\Turni <mese> <anno>.xlsx, rifatto
   se c'era gia). Una cella svuotata diventa R? (riposo se possibile). Se Turni <anno>.xlsx o
-  Richieste.xlsx sono aperti in Excel, il programma li salva e li chiude da solo.
+  Richieste.xlsx sono aperti in Excel senza modifiche, il programma li chiude da solo; se hanno
+  modifiche non salvate te lo dice: salvali o chiudili tu (il programma non salva mai al posto tuo).
   Se ci sono modifiche non salvate e premi un pulsante a sinistra (calcolo, richieste, impostazioni)
   o chiudi il programma, chiede se salvarle prima. Dopo un calcolo la tabella si aggiorna da sola;
   anche tornando al programma dopo aver salvato Richieste.xlsx in Excel.
@@ -142,7 +148,7 @@ MODIFICA I TURNI A MANO
   Per CAMBIARE IL NOME: clic destro sul nome -> "Cambia il nome di ..." (si salva subito; turni e
   richieste restano alla stessa persona; il calcolo dopo rifa tutti i mesi, perche i nomi sono
   cambiati).
-  Il COORDINATORE si gestisce a parte: nella pagina "Modifica i turni" la sua colonna si vede ma clic e
+  Il COORDINATORE si gestisce a parte: nella pagina "Infermieri" la sua colonna si vede ma clic e
   tasti non fanno nulla; turni, FT e nome si cambiano nella pagina Coordinatore. Il coordinatore compare
   pero in "Scambia con..." e "Chi puo sostituire?" degli altri.
   In fondo alla tabella: "Ore del mese" di ognuno e, sotto, le stesse ore divise per tipo di turno
@@ -156,7 +162,7 @@ MODIFICA I TURNI A MANO
   programma mostra i sottogruppi.
 
 ASSENZE IMPROVVISE E SCAMBI
-  Nella pagina "Modifica i turni", clic su un turno:
+  Nella pagina "Infermieri", clic su un turno:
   - "Chi puo sostituire <nome>?": scegli cosa mettere alla persona (F, 104, VMI o vuota) e il programma
     elenca chi e a riposo quel giorno: prima chi puo fare il turno senza rompere nessuna regola, poi chi
     ha meno ore nel mese (mouse fermo su un nome: le regole che si romperebbero). "Sostituisci" mette
@@ -166,14 +172,36 @@ ASSENZE IMPROVVISE E SCAMBI
     lo scambio rompe regole. Scegliendolo i due turni si scambiano.
   Ctrl+Z annulla tutta la sostituzione o tutto lo scambio in un colpo.
 
+TURNI DEGLI AUSILIARI
+  Pagina "Ausiliari" (barra verde, sotto PAGINE): è la stessa pagina degli infermieri e funziona allo stesso modo
+  (richieste nella tabella, calcolo, modifiche a mano, Salva foglio, Invia turni), ma con i turni degli ausiliari,
+  del tutto separati da quelli degli infermieri: gli ausiliari hanno il loro config.json, Richieste.xlsx, file dei
+  turni, Mesi e Calendari nella cartella "Medici" accanto a RotaEqua.exe, e il loro calcolo. Calcolare o
+  cambiare gli ausiliari non tocca gli infermieri, e viceversa.
+  In alto nella pagina:
+    "Aggiungi ausiliario" / "Togli ausiliario" -> anche prima del primo calcolo (allora cambiano solo l'elenco)
+    "Salva pagina"  -> salva subito le modifiche (si salvano comunque da sole)
+    "Calcola turni" -> calcola i turni degli ausiliari di tutto il periodo (come "CALCOLA I TURNI" a sinistra)
+  Prima del primo calcolo la tabella degli ausiliari c'è già, vuota: si compila come quella degli infermieri
+  (ogni cella scritta è una richiesta che il calcolo rispetta), poi "Calcola turni" riempie il resto.
+  La prima volta la cartella Medici si crea da sola con 6 ausiliari d'esempio (Ausiliario 1 ... Ausiliario 6), il
+  periodo degli infermieri e 1 mattina, 1 pomeriggio e 1 sera al giorno: nomi e numeri si cambiano con
+  "Aggiungi ausiliario", "Togli ausiliario" e "Impostazioni" (scheda "Impostazioni ausiliari": cambia solo gli ausiliari, senza le voci dei pazienti).
+  "Gestione pazienti" e "Coordinatore" restano degli infermieri: cliccandole dalla pagina Ausiliari si torna
+  agli infermieri e si apre quella pagina (come con "Infermieri").
+  Le regole del calcolo sono le stesse degli infermieri (vedi REGOLE): gruppo A sempre in turno, gruppo B
+  per quello che resta, sere nei giorni scelti nelle Impostazioni.
+
 LOGO
-  Se accanto a Turni.exe c'è un file logo.png (meglio con lo sfondo trasparente), il programma lo mostra in
+  Se accanto a RotaEqua.exe c'è un file logo.png (meglio con lo sfondo trasparente), il programma lo mostra in
   basso nella barra verde a sinistra, nell'arancione del programma.
 
-CALENDARI PER IL TELEFONO
-  "Calendari per il telefono" (barra a sinistra) crea nella cartella Calendari un file per ogni persona
-  (es. "Turni Rossi.ics") con tutti i suoi turni e le assenze del periodo, poi apre una finestra con
-  l'elenco delle persone: per ognuna scegli come mandare il suo file.
+INVIA TURNI (CALENDARI PER IL TELEFONO)
+  "Invia turni" (in alto a destra nella pagina dei turni) crea nella cartella Calendari un file per ogni persona
+  della pagina aperta (es. "Turni Rossi.ics") con tutti i suoi turni e le assenze del periodo, poi apre una
+  finestra con l'elenco di quelle persone: per ognuna scegli come mandare il suo file.
+  Prende solo i turni della pagina: in "Infermieri" gli infermieri (senza il coordinatore), in
+  "Coordinatore" solo il coordinatore, in "Ausiliari" solo gli ausiliari.
     Email     -> si apre il programma di posta del PC con il messaggio già pronto: controlla e premi Invia.
                  In alto scegli cosa allegare: il calendario della persona (.ics) oppure il PDF di un mese
                  (tutto il reparto, in una pagina; lo crea il programma nella cartella Mesi, senza Excel). Se il programma di posta
@@ -193,19 +221,19 @@ CALENDARI PER IL TELEFONO
     "orari": {"M": "07:15-12:45", "P": "12:45-18:15", "S": "18:15-23:45", "MP": "07:15-18:15", "PS": "12:45-23:45"}
 
 PAZIENTI PER TURNO
-  Pagina "Gestione pazienti" (barra verde, sotto PAGINE; "Modifica i turni" torna ai turni). Per ogni giorno del mese: i pazienti di
+  Pagina "Gestione pazienti" (barra verde, sotto PAGINE; "Infermieri" torna ai turni). Per ogni giorno del mese: i pazienti di
   mattina, pomeriggio e sera (si scrivono qui), gli infermieri che servono (in grigio quelli delle
   impostazioni, dove i pazienti non sono scritti) e gli infermieri messi nei turni (in rosa se
   mancano, in arancione se sono in piu); in fondo i totali del mese. A destra il riepilogo: pazienti del mese e
   media al giorno, i turni dove mancano infermieri e quelli dove ce ne sono in piu. "Svuota il
   mese" cancella i pazienti scritti in quel mese. Si puo usare anche prima di calcolare i turni.
-  "Salva foglio" (in alto a destra in tutte le pagine; in "Modifica i turni" e come "Salva il mese")
+  "Salva foglio" (in alto a destra in tutte le pagine; in "Infermieri" e come "Salva il mese")
   salva il mese della pagina in un file Excel a parte, nella cartella Mesi, e lo apre: es. "Pazienti Gennaio
   2027.xlsx" o "Coordinatore Gennaio 2027.xlsx", pronto da stampare o mandare.
   Scrivi quanti pazienti ci sono in quel turno e premi Invio (o Tab, o clicca altrove). Il numero si
   salva subito in Pazienti.json, da solo; Esc, mentre scrivi, rimette il numero di prima;
   cancellandolo torna il valore normale.
-  Nella pagina "Modifica i turni", a destra dei conteggi M P S, le colonne arancioni Paz M, Paz P e
+  Nella pagina "Infermieri", a destra dei conteggi M P S, le colonne arancioni Paz M, Paz P e
   Paz S fanno solo vedere questi numeri: per cambiarli si usa sempre "Gestione pazienti".
   Infermieri che servono = pazienti diviso 4 (o il numero scelto nelle Impostazioni), arrotondato per eccesso: 17 pazienti = 5 infermieri,
   13 = 4, 22 = 6; di sera 8 = 2. Al massimo 22 pazienti di mattina o di pomeriggio e 8 di sera.
@@ -217,7 +245,7 @@ PAZIENTI PER TURNO
   "Calcola un solo mese" (o "CALCOLA I TURNI"): il calcolo mette esattamente gli infermieri che
   servono, giorno per giorno.
 
-Primo avvio su un PC nuovo: Windows puo dire "Windows ha protetto il PC" perche Turni.exe
+Primo avvio su un PC nuovo: Windows puo dire "Windows ha protetto il PC" perche RotaEqua.exe
 non e firmato. Clicca "Ulteriori informazioni" e poi "Esegui comunque".
 
 IMPOSTAZIONI (si cambiano dalla finestra; sono salvate in config.json)
@@ -249,12 +277,12 @@ AGGIORNAMENTI DEL PROGRAMMA
   All'avvio il programma controlla da solo (in silenzio) se su internet c'e una versione nuova: se c'e,
   chiede se installarla. Si puo controllare anche col comando "Aggiorna programma" nella barra
   a sinistra (PROGRAMMA). La versione che hai e scritta nel titolo e in fondo alla barra.
-  L'aggiornamento cambia solo il programma (Turni.exe, cartella _internal, LEGGIMI.txt): impostazioni,
+  L'aggiornamento cambia solo il programma (RotaEqua.exe, cartella _internal, LEGGIMI.txt): impostazioni,
   richieste, turni e mesi salvati non vengono toccati. Il programma si chiude e si riapre da solo; se
   qualcosa va storto rimette la versione di prima (dettagli in %TEMP%\turni_aggiornamento.log).
   Si installano solo le versioni firmate dall'autore: un file cambiato da altri viene rifiutato.
-  Dopo l'aggiornamento la versione vecchia di Turni viene cancellata (se Windows la tiene bloccata,
-  la cancella Turni.exe al primo avvio). Gli altri file e programmi della cartella non si toccano.
+  Dopo l'aggiornamento la versione vecchia del programma viene cancellata (se Windows la tiene bloccata,
+  la cancella RotaEqua.exe al primo avvio). Gli altri file e programmi della cartella non si toccano.
   Senza internet non succede niente: il programma funziona come sempre.
 
 ANNO NUOVO
@@ -299,7 +327,7 @@ REGOLE
  10. Ore e sere pareggiate sull'anno dentro ogni gruppo.
  11. Assenze (F, 104, VMI) solo a mano: non contano nelle ore e non si recuperano.
      FT = FUORI TURNO, solo per il coordinatore. Si inserisce SOLO nella pagina Coordinatore (clic sulla
-     cella -> "FT", oppure tasto T col mouse sopra la cella); non c'e nella pagina "Modifica i turni" ne
+     cella -> "FT", oppure tasto T col mouse sopra la cella); non c'e nella pagina "Infermieri" ne
      nel menu a tendina di Richieste.xlsx (scritto a mano li per un'altra persona viene ignorato, con un
      avviso). Si vede ovunque serve: tabelle, Turni <anno>.xlsx, PDF, calendari. Quel giorno il coordinatore
      risulta con FT ma non fa un turno: non copre mattine, pomeriggi o sere e le sue ore NON vengono contate.
@@ -332,9 +360,9 @@ REGOLE
      turni": clic sulla cella -> "Mansione viola" (si salva da sola). Vale su qualsiasi cella dove la persona lavora;
      quel giorno quella persona esce dalla rotazione delle altre tre mansioni, che vanno agli altri.
      Il nome si sceglie dallo stesso menu ("Cambia il nome della mansione viola..."). Le celle viola restano
-     anche dopo un nuovo calcolo (sono in Mansione_viola.json, accanto a Turni.exe).
+     anche dopo un nuovo calcolo (sono in Mansione_viola.json, accanto a RotaEqua.exe).
      I nomi (SALA 2, SALA 3, DEF + OSMOSI e quello della viola) compaiono nelle legende (pagina
-     "Modifica i turni", guida e Turni <anno>.xlsx), in "Cella sotto il mouse" e nelle regole non rispettate;
+     "Infermieri", guida e Turni <anno>.xlsx), in "Cella sotto il mouse" e nelle regole non rispettate;
      nel Riepilogo la mansione si chiama col colore.
      I nomi delle mansioni si possono cambiare anche in config.json:
        "nomi_mansioni": {"BLU": "SALA 2", "VERDE": "SALA 3", "ARANCIONE": "DEF + OSMOSI", "VIOLA": "..."}
@@ -348,7 +376,7 @@ REGOLE
      tutti gli altri sono gia pieni e altrimenti quel turno resterebbe scoperto; non ha limiti di sere o lunghe, non entra nel pareggio ne nelle mansioni.
      Dopo una sua sera il giorno dopo puo fare solo il pomeriggio o riposare.
      Ha la sua colonna, la PRIMA, in arancione, in Richieste.xlsx (ferie, 104, turni scritti a mano),
-     in Turni <anno>.xlsx e nella pagina "Modifica i turni". Nel foglio Avvisi c'e quanti turni ha fatto.
+     in Turni <anno>.xlsx e nella pagina "Infermieri". Nel foglio Avvisi c'e quanti turni ha fatto.
      Il NOME si scrive a mano solo nella pagina Coordinatore (campo "Nome del coordinatore" -> "Salva il
      nome"): all'inizio e vuoto e finche e vuoto non c'e nessun coordinatore. Cambiando il nome i suoi
      turni e le sue richieste restano; lasciandolo vuoto il coordinatore si toglie. La scritta
@@ -356,7 +384,7 @@ REGOLE
      Pulsante COORDINATORE (a sinistra, in PAGINE, sotto "Gestione pazienti", sempre presente): apre la pagina dei turni
      solo della jolly, con accanto le coperture M, P, S di tutti e i pazienti. E la stessa tabella dei turni
      di tutti, quindi e sempre in sincronia: le modifiche fatte li cambiano le coperture, si annullano e si
-     salvano come nella pagina normale. "Modifica i turni" torna alla pagina completa.
+     salvano come nella pagina normale. "Infermieri" torna alla pagina completa.
 
 Turni <anno>.xlsx contiene: un foglio per mese (celle bianche o colorate con la mansione; in rosso domeniche,
 giorni chiusi e date dei festivi;
@@ -378,8 +406,8 @@ CONTROLLI
   le regole: basta cambiarne una.
 
 SE QUALCOSA NON VA
-  - File aperto in Excel: il programma lo salva e lo chiude da solo; se non ci riesce
-    (es. stai scrivendo in una cella) te lo dice: chiudilo e riprova
+  - File aperto in Excel: il programma lo chiude da solo solo se non ha modifiche non salvate;
+    altrimenti te lo dice: salvalo o chiudilo e riprova
     (se e aperto Turni <anno>.xlsx il risultato viene salvato con un altro nome).
   - Errore in config.json: il programma dice quale voce correggere.
   - Richieste fuori dal nuovo periodo: prima di toglierle ne fa una copia Richieste_backup_....xlsx.
@@ -394,13 +422,13 @@ SE QUALCOSA NON VA
 
 RIGA DI COMANDO (facoltativa)
   Dal Prompt dei comandi, nella cartella del programma:
-    start /wait Turni.exe calcola [--apri]     calcola senza aprire la finestra
+    start /wait RotaEqua.exe calcola [--apri]     calcola senza aprire la finestra
                                                (--da-zero = rifa tutti i mesi, senza riprenderli)
-    start /wait Turni.exe mese 2027-01 [--apri]   salva un mese singolo
+    start /wait RotaEqua.exe mese 2027-01 [--apri]   salva un mese singolo
   I messaggi compaiono nel Prompt dei comandi.
 
 CARTELLA
-  Turni.exe, _internal   il programma (non toccare _internal)
+  RotaEqua.exe, _internal   il programma (non toccare _internal)
   config.json            impostazioni
   Richieste.xlsx         le tue richieste
   Turni <anno>.xlsx             il risultato (tutti i mesi)
