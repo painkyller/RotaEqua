@@ -123,12 +123,18 @@ MODIFICA I TURNI A MANO
   Se una modifica rompe una regola si salva lo stesso: la cella resta rossa.
   Su una cella scritta a mano (grassetto) il menu ha anche "Togli la richiesta scritta a mano":
   il turno resta, ma al prossimo calcolo il programma puo cambiarlo.
+  Al contrario, "Blocca questo turno" rende scritto a mano un turno calcolato che va gia bene: il prossimo
+  calcolo non lo cambia (una cella vuota diventa R?, riposo se possibile). Per piu celle insieme: Ctrl+clic
+  su ognuna, poi clic su una di loro -> "Blocca"; Esc lascia la scelta.
   I turni vanno in Turni <anno>.xlsx (come era prima delle modifiche resta in Turni <anno>_precedente.xlsx) e le
   modifiche in Richieste.xlsx come turni scritti a mano, cosi restano anche quando ricalcoli.
   I mesi modificati si salvano anche nella cartella Mesi (Mesi\Turni <mese> <anno>.xlsx, rifatto
   se c'era gia). Una cella svuotata diventa R? (riposo se possibile). Se Turni <anno>.xlsx o
   Richieste.xlsx sono aperti in Excel senza modifiche, il programma li chiude da solo; se hanno
   modifiche non salvate te lo dice: salvali o chiudili tu (il programma non salva mai al posto tuo).
+  Se intanto Turni <anno>.xlsx e stato corretto in Excel, il programma prende da li le celle cambiate; se la
+  stessa cella e cambiata anche nel programma vale quella del programma, e ti dice quali sono. Il file di
+  Excel, coi fogli aggiunti, resta in una copia Turni <anno>_da_Excel_<data>.xlsx (le ultime 10).
   Se premi un pulsante a sinistra (calcolo, impostazioni) o chiudi il programma, le modifiche non ancora
   salvate si salvano da sole; se non ci riesce te lo dice e chiede cosa fare. Dopo un calcolo la tabella si aggiorna da sola;
   anche tornando al programma dopo aver salvato Richieste.xlsx in Excel.
@@ -277,8 +283,8 @@ AGGIORNAMENTI DEL PROGRAMMA
   richieste, turni e mesi salvati non vengono toccati. Il programma si chiude e si riapre da solo; se
   qualcosa va storto resta la versione di prima e te lo dice (dettagli in %TEMP%\rotaequa_aggiornamento.log).
   Si installano solo le versioni firmate dall'autore: un file cambiato da altri viene rifiutato.
-  Dopo l'aggiornamento la versione vecchia del programma viene cancellata (se Windows la tiene bloccata,
-  la cancella RotaEqua.exe al primo avvio). Gli altri file e programmi della cartella non si toccano.
+  La versione vecchia del programma si cancella da sola pochi secondi dopo che la nuova si e aperta. Se la nuova
+  non si apre, RotaEqua.exe rimette quella di prima. Gli altri file e programmi della cartella non si toccano.
   Senza internet non succede niente: il programma funziona come sempre.
 
 ANNO NUOVO
@@ -438,6 +444,8 @@ CARTELLA
   Turni <anno>.xlsx             il risultato (tutti i mesi)
   Pazienti.json          i pazienti per turno scritti in Gestione pazienti (vedi PAZIENTI PER TURNO)
   Turni <anno>_precedente.xlsx  il risultato del calcolo di prima (si sostituisce a ogni calcolo)
+  Turni <anno>_copia_<data>.xlsx  le ultime 10 versioni del file dei turni: una prima di ogni calcolo e, con le
+                         modifiche a mano, al massimo una all'ora (si possono cancellare)
   RotaEqua_memoria.json     i mesi gia calcolati, per non rifarli (si puo cancellare: il calcolo
                          dopo rifara tutti i mesi)
   Mesi                   i mesi singoli, un file per mese (si crea la prima volta)
